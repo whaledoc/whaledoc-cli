@@ -32,16 +32,16 @@
         <whaledoc.releases.url>https://github.com/whaledoc/whaledoc-cli/releases</whaledoc.releases.url>
         <picocli.version>4.7.7</picocli.version>
         <lombok.version>1.18.48</lombok.version>
-        <jackson.version>2.22.3</jackson.version>
+        <jackson.version>2.23.0</jackson.version>
         <slf4j-api.version>2.0.20</slf4j-api.version>
-        <commons-lang3.version>3.21.0</commons-lang3.version>
-        <logback-classic.version>1.6.5</logback-classic.version>
-        <native-maven-plugin.version>0.11.1</native-maven-plugin.version>
-        <junit.version>5.14.4</junit.version>
+        <commons-lang3.version>3.22.0</commons-lang3.version>
+        <logback-classic.version>1.6.8</logback-classic.version>
+        <native-maven-plugin.version>1.1.21</native-maven-plugin.version>
+        <junit.version>6.1.3</junit.version>
         <mockito.version>5.24.0</mockito.version>
         <assertj.version>3.27.7</assertj.version>
         <wiremock.version>3.13.2</wiremock.version>
-        <maven-surefire-plugin.version>3.6.0</maven-surefire-plugin.version>
+        <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
     </properties>
 
     <!--
