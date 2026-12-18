@@ -104,7 +104,7 @@ final class SocketSession implements WebSocket.Listener {
 
                 if (Duration.between(lastHeard, Instant.now()).compareTo(SILENCE_LIMIT) > 0) {
                     socket.abort();
-                    return new ApiException("WhaleDoc stopped answering.");
+                    return new ApiException("WhaleDoc stopped responding.");
                 }
             }
         }

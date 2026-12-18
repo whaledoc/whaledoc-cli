@@ -31,7 +31,7 @@ public final class NetworkErrors {
         }
 
         if (hasCause(error, UnresolvedAddressException.class) || hasCause(error, UnknownHostException.class)) {
-            return "Unable to find %s. Check your internet connection.".formatted(server);
+            return "Unable to find the server %s. Check your internet connection.".formatted(server);
         }
 
         if (hasCause(error, SSLException.class)) {

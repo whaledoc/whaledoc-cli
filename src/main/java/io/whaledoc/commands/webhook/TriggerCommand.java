@@ -21,14 +21,14 @@ import java.util.concurrent.Callable;
         description = "Send a test webhook event.",
         header = {
                 "Send a test webhook event.",
-                "%nThe trigger command sends a webhook event with sample data to your workspace,",
-                "so you can try your integration without running a real job. The event reaches",
-                "whaledoc listen like any other event, marked as a test.",
+                "%nThe trigger command sends a webhook event with sample data to your workspace.",
+                "This lets you test your integration without running a real job. The event",
+                "appears in whaledoc listen like any other event, marked as a test.",
                 """
 
                          @|bold Events:|@
                             Any webhook event, such as job.completed or template.published.
-                            An unknown event is answered with the list of events you can send.
+                            If you send an unknown event, the CLI lists the events you can send.
 
                          @|bold Examples:|@
                             whaledoc trigger job.completed
@@ -112,7 +112,7 @@ public class TriggerCommand implements Callable<Integer> {
 
         if (e.statusCode() == TOO_MANY_REQUESTS) {
             return e.retryAfter()
-                    .map(wait -> "You've sent a lot of test events. Try again in " + describeWait(wait) + ".")
+                    .map(wait -> "You've sent too many test events. Try again in " + describeWait(wait) + ".")
                     .orElse(e.getMessage());
         }
 

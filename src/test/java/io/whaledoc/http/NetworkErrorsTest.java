@@ -25,7 +25,7 @@ class NetworkErrorsTest {
         String actual = NetworkErrors.describe(API, error);
 
         // then
-        assertThat(actual).isEqualTo("Unable to find api.whaledoc.io. Check your internet connection.");
+        assertThat(actual).isEqualTo("Unable to find the server api.whaledoc.io. Check your internet connection.");
     }
 
     @Test

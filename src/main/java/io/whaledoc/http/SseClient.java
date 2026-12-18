@@ -148,7 +148,7 @@ public final class SseClient {
 
     private static ApiException giveUp(Backoff backoff, ApiException dropReason) {
 
-        String reason = dropReason == null ? "the server closed the connection." : dropReason.getMessage();
+        String reason = dropReason == null ? "The server closed the connection." : dropReason.getMessage();
 
         if (!backoff.hasConnectedBefore()) {
             return dropReason != null ? dropReason : new ApiException("Unable to connect to WhaleDoc: " + reason);
