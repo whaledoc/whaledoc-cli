@@ -28,7 +28,7 @@ import static picocli.CommandLine.*;
         },
         mixinStandardHelpOptions = true,
         header = {
-                "The official command-line tool to interact with WhaleDoc."
+                "The official command-line tool for WhaleDoc."
         },
         headerHeading = "%n",
         customSynopsis = {

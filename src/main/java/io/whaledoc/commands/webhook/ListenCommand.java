@@ -86,7 +86,7 @@ public class ListenCommand implements Callable<Integer> {
 
     @Option(
             names = {"--print-json"},
-            description = "Also print each event's JSON, under its line."
+            description = "Also print each event's JSON below its line."
     )
     private boolean printJson;
 
@@ -200,7 +200,7 @@ public class ListenCommand implements Callable<Integer> {
             return "Your login is no longer valid. Run " + console.bold("whaledoc login") + " and try again.";
         }
 
-        // Before "Ready!" the reason alone says it all, e.g. "Unable to find api.whaledoc.io."
+        // Before "Ready!" the reason alone says it all, e.g. "Unable to find the server api.whaledoc.io."
         return listening ? "Stopped listening: " + e.getMessage() : e.getMessage();
     }
 
@@ -270,7 +270,7 @@ public class ListenCommand implements Callable<Integer> {
         try {
             secret = webhookClient.field(event, SIGNING_SECRET);
         } catch (ApiException e) {
-            console.warning("WhaleDoc sent no signing secret the CLI can read. Find it on the Webhooks page in the app.");
+            console.warning("WhaleDoc didn't send a signing secret the CLI can read. Find the secret on the Webhooks page in the app.");
             return;
         }
 

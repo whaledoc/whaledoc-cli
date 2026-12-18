@@ -10,8 +10,8 @@ import picocli.CommandLine.Spec;
         description = "List and switch the workspaces the CLI works in.",
         header = {
                 "List and switch the workspaces the CLI works in.",
-                "%nYour login can use every workspace where you may sign in the CLI. listen and",
-                "trigger work in the current one.",
+                "%nOne login covers every workspace where you're allowed to use the CLI. The",
+                "listen and trigger commands use the current workspace.",
                 """
 
                          @|bold Examples:|@

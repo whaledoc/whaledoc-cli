@@ -60,7 +60,7 @@ public class WorkspaceListCommand implements Callable<Integer> {
     private void printWorkspaces(List<Workspace> workspaces) {
 
         if (workspaces.isEmpty()) {
-            console.println("You can't use the CLI in any workspace. Ask an owner or admin for a role other than Viewer.");
+            console.println("You can't use the CLI in any workspace. Ask an owner or admin for the Developer or Admin role.");
             return;
         }
 

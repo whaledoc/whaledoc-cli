@@ -67,7 +67,7 @@ class WorkspaceCommandsTest {
 
         // then
         assertThat(exitCode).isZero();
-        assertThat(testConsole.output()).contains("Now working in Northwind");
+        assertThat(testConsole.output()).contains("Now working in Northwind.");
     }
 
     @Test
@@ -114,7 +114,7 @@ class WorkspaceCommandsTest {
 
         // then
         assertThat(exitCode).isEqualTo(1);
-        assertThat(testConsole.errors()).contains("More than one workspace is called Acme HR. Switch by its slug:");
+        assertThat(testConsole.errors()).contains("More than one workspace has the name Acme HR. Switch using its slug:");
         assertThat(testConsole.output()).contains("acme-hr").contains("acme-hr-2");
         then(workspaceClient).should(never()).switchTo(anyString(), anyString());
     }
@@ -131,7 +131,7 @@ class WorkspaceCommandsTest {
 
         // then
         assertThat(exitCode).isEqualTo(1);
-        assertThat(testConsole.errors()).contains("No workspace you can use is called Globex.");
+        assertThat(testConsole.errors()).contains("No workspace you can use has the slug or name Globex.");
         then(workspaceClient).should(never()).switchTo(anyString(), anyString());
     }
 

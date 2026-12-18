@@ -118,7 +118,7 @@ class TriggerCommandTest {
         // then
         assertThat(exitCode).isEqualTo(1);
         assertThat(testConsole.errors().lines().toList())
-                .containsExactly("Sending job.failed...", "x You've sent a lot of test events. Try again in 12 seconds.");
+                .containsExactly("Sending job.failed...", "x You've sent too many test events. Try again in 12 seconds.");
     }
 
     @Test

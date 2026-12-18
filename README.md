@@ -270,8 +270,8 @@ event from [Webhook Events](#webhook-events) works.
 
 ### `workspace`
 
-Your login can use every workspace where you may sign in the CLI. `listen` and `trigger` work in the current one;
-you choose the first when you log in.
+One login covers every workspace where you're allowed to use the CLI. `listen` and `trigger` use the current workspace.
+You choose the first one when you log in.
 
 ```sh
 whaledoc workspace list

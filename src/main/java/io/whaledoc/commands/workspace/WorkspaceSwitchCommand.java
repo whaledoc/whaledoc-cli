@@ -18,7 +18,7 @@ import java.util.concurrent.Callable;
 @Command(
         name = "switch",
         mixinStandardHelpOptions = true,
-        description = "Work in another workspace. Give its slug, or its name when no other workspace has it.",
+        description = "Switch to another workspace. Enter its slug, or its name if no other workspace has the same name.",
         customSynopsis = {
                 "whaledoc workspace switch <workspace>"
         },
@@ -72,13 +72,13 @@ public class WorkspaceSwitchCommand implements Callable<Integer> {
         }
 
         if (matches.isEmpty()) {
-            console.error("No workspace you can use is called " + workspace + ". Run "
-                    + console.bold("whaledoc workspace list") + " to see them.");
+            console.error("No workspace you can use has the slug or name " + workspace + ". Run "
+                    + console.bold("whaledoc workspace list") + " to see the workspaces you can use.");
             return 1;
         }
 
         if (matches.size() > 1) {
-            console.error("More than one workspace is called " + workspace + ". Switch by its slug:");
+            console.error("More than one workspace has the name " + workspace + ". Switch using its slug:");
             WorkspaceTable.print(matches, console);
             return 1;
         }
@@ -95,7 +95,7 @@ public class WorkspaceSwitchCommand implements Callable<Integer> {
 
         Workspace switched = workspaceClient.switchTo(token, match.id());
         spinner.stop();
-        console.success("Now working in " + console.bold(switched.name()));
+        console.success("Now working in " + console.bold(switched.name()) + ".");
         return 0;
     }
 
