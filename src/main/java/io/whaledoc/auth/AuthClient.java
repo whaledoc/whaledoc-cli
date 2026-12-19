@@ -70,7 +70,7 @@ public final class AuthClient {
 
         // Fail right away when the stream ends before a token arrived, instead of waiting for the timeout
         connection.completion().whenComplete((ignored, error) -> authentication.completeExceptionally(
-                error != null ? unwrap(error) : new ApiException("The login was cancelled.")
+                error != null ? unwrap(error) : new ApiException("The login was canceled.")
         ));
 
         return authentication

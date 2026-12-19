@@ -313,7 +313,7 @@ WhaleDoc sends these webhook events. The CLI works with any event WhaleDoc sends
 |---|---|
 | `job.completed` | A job finished and made at least one document |
 | `job.failed` | A job finished without making any documents |
-| `job.cancelled` | A job was cancelled |
+| `job.canceled` | A job was canceled |
 | `usage.document_limit_reached` | The workspace used all the documents its plan includes |
 | `usage.document_spending_cap_reached` | Extra documents stopped at the workspace's spending cap |
 | `template.published` | A template version was published |
