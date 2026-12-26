@@ -13,9 +13,8 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 /**
- * Prints a line per webhook event: a dim timestamp, the event type, which opens the
- * event in the WhaleDoc app when clicked, and its id. When forwarding, a second line gives the local endpoint's
- * answer.
+ * Prints a line per webhook event: a dim timestamp, the event type in bold, which opens the event in the WhaleDoc app
+ * when clicked, and its dim id. When forwarding, a second line gives the local endpoint's answer.
  */
 @RequiredArgsConstructor
 final class EventPrinter {
@@ -24,6 +23,8 @@ final class EventPrinter {
     /** The event on the app's Webhooks page, in its Events tab. */
     private static final String EVENT_PATH = "/settings/webhooks?tab=events&event=";
     private static final String POST = "POST";
+    private static final int MIN_REDIRECTION_STATUS = 300;
+    private static final int MIN_CLIENT_ERROR_STATUS = 400;
 
     private final Console console;
     private final Clock clock;
@@ -32,7 +33,7 @@ final class EventPrinter {
     /** {@code 2026-10-24 22:56:02  -> template.published [evt_…]} */
     void printEvent(SignedEvent event) {
 
-        String type = console.link(colorByOutcome(event.type()), eventUrl(event));
+        String type = console.link(console.bold(event.type()), eventUrl(event));
         console.println("%s  %s %s %s".formatted(timestamp(), console.arrow(), type, console.dim(idLabel(event))));
     }
 
@@ -62,23 +63,19 @@ final class EventPrinter {
         return "[" + event.id() + "]";
     }
 
-    private String colorByOutcome(String type) {
-
-        if (type.endsWith(".failed")) {
-            return console.red(type);
-        }
-
-        if (type.endsWith(".completed")) {
-            return console.green(type);
-        }
-
-        return console.cyan(type);
-    }
-
     private String statusLabel(int status) {
 
-        String label = "[" + status + "]";
+        return "[" + colorStatus(status) + "]";
+    }
 
-        return status < 300 ? console.green(label) : console.yellow(label);
+    private String colorStatus(int status) {
+
+        String text = String.valueOf(status);
+
+        if (status < MIN_REDIRECTION_STATUS) {
+            return console.brightGreen(text);
+        }
+
+        return status < MIN_CLIENT_ERROR_STATUS ? console.yellow(text) : console.brightRed(text);
     }
 }

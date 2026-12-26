@@ -96,7 +96,7 @@ public class TriggerCommand implements Callable<Integer> {
 
     private void printTriggered(TriggeredEvent triggered) {
 
-        console.success("Sent " + console.bold(triggered.type()) + " " + console.dim("(" + triggered.id() + ")"));
+        console.success("Sent " + console.bold(triggered.type()) + " " + console.dim("[" + triggered.id() + "]"));
     }
 
     private String describeFailure(ApiException e) {

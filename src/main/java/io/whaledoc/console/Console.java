@@ -104,8 +104,16 @@ public final class Console {
         return style(text, "31");
     }
 
+    public String brightRed(String text) {
+        return style(text, "91");
+    }
+
     public String green(String text) {
         return style(text, "32");
+    }
+
+    public String brightGreen(String text) {
+        return style(text, "92");
     }
 
     public String yellow(String text) {

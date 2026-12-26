@@ -190,8 +190,6 @@ public class ListenCommand implements Callable<Integer> {
         if (forwardTarget != null) {
             console.println(console.dim("Forwarding to ") + console.cyan(forwardTarget.toString()));
         }
-
-        console.println();
     }
 
     private String describeFailure(ApiException e) {

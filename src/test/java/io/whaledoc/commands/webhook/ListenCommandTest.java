@@ -149,7 +149,7 @@ class ListenCommandTest {
     }
 
     @Test
-    void shouldShowSigningSecretWhenConnectionIsReady() {
+    void shouldPrintSigningSecretRightBelowReadyAndBlankLineAfterItWhenForwarding() {
 
         // given
         ListenListener listener = givenListeningWithForwardUrl(FORWARD_URL);
@@ -159,7 +159,46 @@ class ListenCommandTest {
         listener.onMessage(READY);
 
         // then
-        assertThat(testConsole.output()).contains("Your webhook signing secret is " + SECRET);
+        assertThat(testConsole.output().lines()).containsExactly(
+                "Ready! Listening for webhook events (^C to quit)",
+                "Forwarding to " + FORWARD_URL,
+                "Your webhook signing secret is " + SECRET + " (your local app checks each event with it)",
+                "");
+    }
+
+    @Test
+    void shouldPrintSigningSecretRightBelowReadyAndBlankLineAfterItWhenNotForwarding() {
+
+        // given
+        ListenListener listener = givenListeningWithoutForwarding();
+        given(webhookClient.field(READY, "signingSecret")).willReturn(Optional.of(SECRET));
+
+        // when
+        listener.onMessage(READY);
+
+        // then
+        assertThat(testConsole.output().lines()).containsExactly(
+                "Ready! Listening for webhook events (^C to quit)",
+                "Your webhook signing secret is " + SECRET + " (your local app checks each event with it)",
+                "");
+    }
+
+    @Test
+    void shouldPrintEventRightBelowReadyWhenThereIsNoSigningSecret() {
+
+        // given
+        ListenListener listener = givenListeningWithoutForwarding();
+        given(webhookClient.field(READY, "signingSecret")).willReturn(Optional.empty());
+        given(webhookClient.parse(MESSAGE)).willReturn(EVENT);
+
+        // when
+        listener.onMessage(READY);
+        listener.onMessage(MESSAGE);
+
+        // then
+        assertThat(testConsole.output().lines()).satisfiesExactly(
+                ready -> assertThat(ready).isEqualTo("Ready! Listening for webhook events (^C to quit)"),
+                event -> assertThat(event).endsWith("-> job.completed [evt_1]"));
     }
 
     @Test
