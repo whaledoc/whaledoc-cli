@@ -110,10 +110,11 @@ The CLI remains attached to your terminal and receives events in real time until
 Example:
 
 ```text
-Listening for webhook events. (^C to quit)
+Ready! Listening for webhook events (^C to quit)
+Your webhook signing secret is whsec_... (your local app checks each event with it)
 
-2026-10-05 12:30:41  --> template.published
-2026-10-05 12:30:45  --> job.completed
+2026-10-24 22:56:02  -> template.published [evt_01M5QTN0KCERNSX6CAAW57NVS5]
+2026-10-24 22:56:08  -> job.completed [evt_01M5QTP2Z8W4D3R7VKE1HX9GQB]
 ```
 
 ## Commands
@@ -230,7 +231,7 @@ the same signature headers (`webhook-id`, `webhook-timestamp`, `webhook-signatur
 When `listen` starts, it shows your workspace's webhook signing secret for local development:
 
 ```text
-Your webhook signing secret is whsec_...
+Your webhook signing secret is whsec_... (your local app checks each event with it)
 ```
 
 Use it in your local app to check each event's signature, with the same

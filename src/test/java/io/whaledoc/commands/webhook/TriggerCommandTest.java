@@ -53,7 +53,7 @@ class TriggerCommandTest {
 
         // then
         assertThat(exitCode).isZero();
-        assertThat(testConsole.output()).contains("Sent job.completed (evt_01J9Z3K4XR)");
+        assertThat(testConsole.output()).contains("Sent job.completed [evt_01J9Z3K4XR]");
     }
 
     @Test
