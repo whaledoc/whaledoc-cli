@@ -7,7 +7,6 @@ import picocli.CommandLine.Spec;
 @Command(
         name = "workspace",
         mixinStandardHelpOptions = true,
-        description = "List and switch the workspaces the CLI works in.",
         header = {
                 "List and switch the workspaces the CLI works in.",
                 "%nOne login covers every workspace where you're allowed to use the CLI. The",

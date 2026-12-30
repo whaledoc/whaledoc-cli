@@ -9,6 +9,8 @@ import io.whaledoc.webhook.WebhookClient;
 import io.whaledoc.workspace.WorkspaceClient;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import picocli.CommandLine;
@@ -61,7 +63,56 @@ class CommandFactoryTest {
         CommandLine commandLine = createCommandLine(output);
 
         // then
-        assertThat(commandLine.getSubcommands()).containsOnlyKeys("login", "logout", "status", "listen", "trigger", "workspace", "update");
+        assertThat(commandLine.getSubcommands()).containsOnlyKeys("login", "logout", "status", "listen", "trigger", "workspace", "update", "help");
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"listen", "trigger", "workspace"})
+    void shouldPrintDescriptionOnceWhenCommandHelpIsRequested(String command) {
+
+        // given
+        StringWriter output = new StringWriter();
+        CommandLine commandLine = createCommandLine(output);
+        String description = commandLine.getSubcommands().get(command).getCommandSpec().usageMessage().header()[0];
+
+        // when
+        commandLine.execute(command, "--help");
+
+        // then
+        assertThat(output.toString()).containsOnlyOnce(description);
+    }
+
+    @Test
+    void shouldListEveryCommandWithItsDescriptionWhenHelpIsRequested() {
+
+        // given
+        StringWriter output = new StringWriter();
+        CommandLine commandLine = createCommandLine(output);
+
+        // when
+        int exitCode = commandLine.execute("help");
+
+        // then
+        assertThat(exitCode).isZero();
+        assertThat(output.toString())
+                .contains("Listen for webhook events.")
+                .contains("Send a test webhook event.")
+                .contains("List and switch the workspaces the CLI works in.");
+    }
+
+    @Test
+    void shouldPrintCommandHelpWhenHelpIsRequestedForCommand() {
+
+        // given
+        StringWriter output = new StringWriter();
+        CommandLine commandLine = createCommandLine(output);
+
+        // when
+        int exitCode = commandLine.execute("help", "listen");
+
+        // then
+        assertThat(exitCode).isZero();
+        assertThat(output.toString()).contains("whaledoc listen [flags]");
     }
 
     private CommandLine createCommandLine(StringWriter output) {

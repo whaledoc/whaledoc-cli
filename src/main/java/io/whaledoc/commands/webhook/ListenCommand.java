@@ -35,7 +35,6 @@ import java.util.concurrent.TimeUnit;
 @Command(
         name = "listen",
         mixinStandardHelpOptions = true,
-        description = "Listen for webhook events.",
         header = {
                 "Listen for webhook events.",
                 "%nThe listen command watches and forwards webhook events from WhaleDoc to your",

@@ -46,6 +46,9 @@ public final class WebhookClient {
 
     private static final Duration FORWARD_TIMEOUT = Duration.ofSeconds(10);
     private static final Set<String> FORWARD_SCHEMES = Set.of("http", "https");
+    /** What {@link URI#getPort()} returns for an address without a port. */
+    private static final int NO_PORT = -1;
+    private static final int MAX_PORT = 65_535;
     /** The start of the local endpoint's answer that WhaleDoc keeps. */
     private static final int REPORTED_BODY_LENGTH = 2048;
     /** Enough bytes for {@link #REPORTED_BODY_LENGTH} characters in any encoding; the rest is never read. */
@@ -88,7 +91,7 @@ public final class WebhookClient {
         try {
             URI uri = URI.create(url);
 
-            if (!FORWARD_SCHEMES.contains(uri.getScheme()) || uri.getHost() == null) {
+            if (!FORWARD_SCHEMES.contains(uri.getScheme()) || uri.getHost() == null || !hasValidPort(uri)) {
                 throw new IllegalArgumentException("Invalid forward URL: " + value);
             }
 
@@ -97,6 +100,13 @@ public final class WebhookClient {
         } catch (IllegalArgumentException e) {
             throw new IllegalArgumentException("Invalid forward URL: " + value, e);
         }
+    }
+
+    /** {@link URI} accepts any number, which would fail only when the first event is forwarded. */
+    private static boolean hasValidPort(URI uri) {
+
+        int port = uri.getPort();
+        return port == NO_PORT || (port > 0 && port <= MAX_PORT);
     }
 
     /** An {@code event} message: the event's type and id, with the request WhaleDoc signed for it. */

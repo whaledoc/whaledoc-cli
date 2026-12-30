@@ -24,7 +24,8 @@ import static picocli.CommandLine.*;
                 ListenCommand.class,
                 TriggerCommand.class,
                 WorkspaceCommand.class,
-                UpdateCommand.class
+                UpdateCommand.class,
+                HelpCommand.class
         },
         mixinStandardHelpOptions = true,
         header = {
