@@ -18,7 +18,6 @@ import java.util.concurrent.Callable;
 @Command(
         name = "trigger",
         mixinStandardHelpOptions = true,
-        description = "Send a test webhook event.",
         header = {
                 "Send a test webhook event.",
                 "%nThe trigger command sends a webhook event with sample data to your workspace.",

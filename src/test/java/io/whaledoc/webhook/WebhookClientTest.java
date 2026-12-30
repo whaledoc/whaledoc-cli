@@ -9,6 +9,8 @@ import io.whaledoc.http.MessageListener;
 import io.whaledoc.http.WebSocketClient;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
 
 import java.net.URI;
@@ -254,10 +256,21 @@ class WebhookClientTest {
     }
 
     @Test
-    void shouldThrowIllegalArgumentExceptionWhenForwardUrlHasUnsupportedScheme() {
+    void shouldAcceptHighestPortWhenForwardUrlIsParsed() {
 
         // given
-        String value = "file:///etc/passwd";
+        String value = "localhost:65535";
+
+        // when
+        URI actual = WebhookClient.parseForwardUrl(value);
+
+        // then
+        assertThat(actual).isEqualTo(URI.create("http://localhost:65535"));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"file:///etc/passwd", "localhost:0", "localhost:65536", "http://localhost:99999/events"})
+    void shouldThrowIllegalArgumentExceptionWhenForwardUrlIsInvalid(String value) {
 
         // when
         Throwable thrown = catchThrowable(() -> WebhookClient.parseForwardUrl(value));

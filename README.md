@@ -334,6 +334,8 @@ Get help for a specific command:
 whaledoc listen --help
 ```
 
+`whaledoc help` and `whaledoc help listen` show the same.
+
 You can also get the version of the installed CLI:
 
 ```sh
